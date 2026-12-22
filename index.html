@@ -6,11 +6,54 @@
 <meta name="description" content="VISTA: Response-Guided Semantic Probing for Transferable Black-Box Attacks. WACV 2027 research project.">
 <meta property="og:title" content="VISTA · WACV 2027"><meta property="og:description" content="Where Can We Fool MLLMs? Response-Guided Semantic Probing for Transferable Black-Box Attacks">
 <meta property="og:image" content="thumbnail.png"><meta name="theme-color" content="#173b3a">
-<link rel="icon" href="thumbnail.png"><link rel="stylesheet" href="style.css"><script>const cleanUrl=new URL(location.href);if(cleanUrl.searchParams.get("utm_source")==="chatgpt"){cleanUrl.searchParams.delete("utm_source");history.replaceState(history.state,"",cleanUrl.pathname+cleanUrl.search+cleanUrl.hash);}</script><script defer src="script.js?v=2"></script>
+<link rel="icon" href="thumbnail.png"><link rel="stylesheet" href="style.css"><link rel="canonical" href="https://ahmedmyousefwsu.github.io/Where-Can-We-Fool-MLLMs-/">
+<script>
+(function(){
+  const url = new URL(window.location.href);
+  const sources = url.searchParams.getAll("utm_source");
+  const isChatGPT = value => /^(chatgpt|chatgpt\.com)$/i.test(value.trim());
+  if (sources.some(isChatGPT)) {
+    url.searchParams.delete("utm_source");
+    sources.filter(value => !isChatGPT(value)).forEach(value => url.searchParams.append("utm_source",value));
+    history.replaceState(history.state,"",url.pathname+url.search+url.hash);
+  }
+  let stored; try { stored=localStorage.getItem("vista-theme"); } catch(e) {}
+  const preferred=stored==="light"||stored==="dark"?stored:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  document.documentElement.dataset.theme=preferred;
+})();
+</script><script defer src="script.js?v=2"></script>
 <style>.supplement-pair{max-width:485px;margin:0 auto 22px;text-align:center}.supplement-pair img{width:100%;height:auto;object-fit:contain}.supplement-pair figcaption{margin-top:8px}</style>
+
+<style>
+:root{color-scheme:light}
+#theme-toggle{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:38px;padding:6px 12px;border-radius:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:650;font-size:.82rem;flex:none}
+#theme-toggle:hover{background:var(--mint)}
+#theme-toggle svg{width:18px;height:18px;flex:none}
+.theme-sun{display:none}
+html[data-theme="dark"] .theme-moon{display:none}
+html[data-theme="dark"] .theme-sun{display:block}
+html[data-theme="dark"]{color-scheme:dark;--ink:#e5f2ef;--body:#d2e0dd;--teal:#78c9be;--teal-dark:#a3ded3;--gold:#efbc72;--mint:#203d3a;--gray:#a6bdb8;--line:#354e4b;--paper:#101e1e;--wash:#162826}
+html[data-theme="dark"] .topbar{background:#101e1ef5}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .highlight,html[data-theme="dark"] .mode-grid article,html[data-theme="dark"] dialog{background:#1b302e;color:var(--body)}
+html[data-theme="dark"] .button:not(.primary){background:#1b302e;color:var(--ink)}
+html[data-theme="dark"] .button:not(.primary):hover{background:var(--mint)}
+html[data-theme="dark"] .primary,html[data-theme="dark"] .switcher button[aria-pressed="true"]{background:#85cfc2;color:#122a27;border-color:#85cfc2}
+html[data-theme="dark"] .primary:hover{background:#b2e5dc}
+html[data-theme="dark"] .code-panel{background:#0d1b1b;border:1px solid var(--line)}
+html[data-theme="dark"] thead{background:#254e48;color:#f0fffb}
+html[data-theme="dark"] .stat-grid>div+div{border-color:var(--line)}
+html[data-theme="dark"] #chart svg text{fill:var(--body)}
+html[data-theme="dark"] #chart svg line{stroke:var(--line)}
+html[data-theme="dark"] #chart svg rect[fill="#173b3a"],html[data-theme="dark"] .swatch[style*="#173b3a"]{fill:#e9b76b;background:#e9b76b!important}
+html[data-theme="dark"] #chart svg rect[fill="#31938a"],html[data-theme="dark"] .swatch[style*="#31938a"]{fill:#49c0b1;background:#49c0b1!important}
+/* Keep original scientific figure backgrounds and colors unchanged. */
+@media(min-width:761px) and (max-width:950px){.nav-wrap{gap:10px}nav{gap:12px;overflow-x:auto;min-width:0}#theme-toggle{padding:6px 9px}}
+@media(max-width:760px){.nav-wrap{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}.nav-wrap nav{grid-column:1/-1;grid-row:2}.brand{margin:0}#theme-toggle{grid-column:2;grid-row:1;justify-self:end;min-height:34px;padding:4px 9px}}
+</style>
+
 </head>
 <body>
-<header class="topbar"><div class="nav-wrap"><a class="brand" href="#top">VISTA<span> / WACV 2027</span></a><nav aria-label="Page navigation"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#gallery">Gallery</a><a href="#resources">Resources</a><a href="#citation">Citation</a></nav></div></header>
+<header class="topbar"><div class="nav-wrap"><a class="brand" href="#top">VISTA<span> / WACV 2027</span></a><nav aria-label="Page navigation"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#gallery">Gallery</a><a href="#resources">Resources</a><a href="#citation">Citation</a></nav><button id="theme-toggle" type="button" aria-label="Switch to night mode" aria-pressed="false"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.2A9.4 9.4 0 0 1 10.8 3.1a9.4 9.4 0 1 0 10.1 10.1Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg><span id="theme-label">Night mode</span></button></div></header>
 <main id="top">
 <section class="hero wrap">
 <div class="venue">WACV 2027 <span>·</span> Orlando, Florida</div>
@@ -61,5 +104,23 @@
 <footer><div class="wrap"><strong>VISTA</strong><span>WACV 2027 · Washington State University</span><a href="#top">Back to top ↑</a></div></footer>
 <dialog id="lightbox" aria-label="Expanded research figure"><button id="close-lightbox" aria-label="Close expanded figure">×</button><img id="expanded-image" alt=""><p id="expanded-caption"></p></dialog>
 <noscript><p class="wrap">The results chart and image zoom require JavaScript; the paper and poster remain available above.</p></noscript>
+<script>
+(function(){
+  const root=document.documentElement, button=document.getElementById("theme-toggle"), label=document.getElementById("theme-label");
+  const update=()=>{
+    const dark=root.dataset.theme==="dark";
+    button.setAttribute("aria-pressed",String(dark));
+    button.setAttribute("aria-label",dark?"Switch to day mode":"Switch to night mode");
+    label.textContent=dark?"Day mode":"Night mode";
+    document.querySelector('meta[name="theme-color"]').content=dark?"#101e1e":"#173b3a";
+  };
+  button.addEventListener("click",()=>{
+    root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+    try{localStorage.setItem("vista-theme",root.dataset.theme);}catch(e){}
+    update();
+  });
+  update();
+})();
+</script>
 </body>
 </html>
