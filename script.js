@@ -1,3 +1,9 @@
+// Remove ChatGPT referral tracking without changing other URL parameters or the fragment.
+const currentUrl = new URL(window.location.href);
+if (currentUrl.searchParams.get("utm_source") === "chatgpt") {
+  currentUrl.searchParams.delete("utm_source");
+  window.history.replaceState(window.history.state, "", currentUrl.pathname + currentUrl.search + currentUrl.hash);
+}
 const results = [
  ["AttackVLM (B/16)",4,1,3],["AttackVLM (B/32)",3,2,1],["AttackVLM (LAION)",2,1,0],
  ["AttackVLM (ADV-Query)",3,2,0],["AdvDiffVLM",2,1,0],["SSA-CWA",6,4,7],["AnyAttack",5,31,8],
